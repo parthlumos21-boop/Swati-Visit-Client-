@@ -1,0 +1,76 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, button, input, textarea, select {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Swati Leaflet Custom Popup Styling */
+.swati-leaflet-popup .leaflet-popup-content-wrapper {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  padding: 0;
+  overflow: hidden;
+}
+.swati-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  line-height: normal;
+}
+.swati-leaflet-popup .leaflet-popup-tip {
+  background: #ffffff;
+}
+.swati-leaflet-popup a.leaflet-popup-close-button {
+  top: 10px;
+  right: 10px;
+  color: #94a3b8;
+  font-size: 16px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.swati-leaflet-popup a.leaflet-popup-close-button:hover {
+  color: #0f172a;
+}
+
+.swati-exact-map-marker {
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+}

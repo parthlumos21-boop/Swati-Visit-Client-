@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 52" width="260" height="52" fill="none">
+  <!-- 4x4 Modern Dot Matrix Icon in Swati Teal -->
+  <g fill="#1c5b59">
+    <circle cx="8" cy="8" r="3.2" />
+    <circle cx="18" cy="8" r="3.2" />
+    <circle cx="28" cy="8" r="3.2" />
+    <circle cx="38" cy="8" r="3.2" />
+
+    <circle cx="8" cy="18" r="3.2" />
+    <circle cx="18" cy="18" r="3.2" />
+    <circle cx="28" cy="18" r="3.2" />
+    <circle cx="38" cy="18" r="3.2" />
+
+    <circle cx="8" cy="28" r="3.2" />
+    <circle cx="18" cy="28" r="3.2" />
+    <circle cx="28" cy="28" r="3.2" />
+    <circle cx="38" cy="28" r="3.2" />
+
+    <circle cx="8" cy="38" r="3.2" />
+    <circle cx="18" cy="38" r="3.2" />
+    <circle cx="28" cy="38" r="3.2" />
+    <circle cx="38" cy="38" r="3.2" />
+  </g>
+
+  <!-- SWATI Brand Typography -->
+  <text x="56" y="27" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800" fill="#111827" letter-spacing="-0.5">
+    SWATI
+  </text>
+  
+  <!-- Subtitle Tagline -->
+  <text x="57" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="600" fill="#64748B" letter-spacing="0.2">
+    Switchgears &amp; Automation Pvt. Ltd.
+  </text>
+</svg>
