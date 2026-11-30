@@ -115,7 +115,6 @@ export default function AdminGuestFormPage() {
           date_added: formData.event_date,
           relationship: formData.relationship,
           interests: formData.interests,
-          employee: currentUser.name || "Keval V Shah",
           added_by: currentUser.name || "Admin",
           visit_rating: formData.visit_rating > 0 ? formData.visit_rating : 5,
           staff_rating: formData.staff_rating > 0 ? formData.staff_rating : 5,

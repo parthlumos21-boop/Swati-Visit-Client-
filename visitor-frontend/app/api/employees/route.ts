@@ -20,7 +20,7 @@ export async function GET() {
         e.updated_at,
         COUNT(c.id)::int AS hosted_clients_count
       FROM employees e
-      LEFT JOIN clients c ON LOWER(TRIM(c.employee)) = LOWER(TRIM(e.name))
+      LEFT JOIN clients c ON LOWER(TRIM(c.added_by)) = LOWER(TRIM(e.name))
       GROUP BY e.id, e.name, e.email, e.phone, e.department, e.designation, e.status, e.role, e.password, e.created_at, e.updated_at
       ORDER BY e.created_at ASC;
     `;
@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
       name,
       email,
       phone,
-      department = "Sales & Engineering",
+      department = "Sales",
       status = "Active",
       role = "User",
       password = "Swati@123",
@@ -114,7 +114,7 @@ export async function POST(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   try {
     const body = await req.json();
-    const { id, name, email, phone, role = "User", department = "Sales & Engineering", status = "Active", password } = body;
+    const { id, name, email, phone, role = "User", department = "Sales", status = "Active", password } = body;
 
     if (!id) {
       return NextResponse.json(
@@ -151,7 +151,7 @@ export async function PUT(req: NextRequest) {
       email ? email.trim() : null,
       phone ? phone.trim() : null,
       role,
-      department ? department.trim() : "Sales & Engineering",
+      department ? department.trim() : "Sales",
       status,
       password ? password.trim() : null,
       id,

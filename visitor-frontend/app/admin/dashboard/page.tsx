@@ -10,6 +10,7 @@ import RecentRegistrationsList from "@/components/dashboard/RecentRegistrationsL
 import BottomAnalyticsPanels from "@/components/dashboard/BottomAnalyticsPanels";
 import ClientsDirectoryTable from "@/components/dashboard/ClientsDirectoryTable";
 import EmployeesCardGrid from "@/components/dashboard/EmployeesCardGrid";
+import VisitorFormQrCard from "@/components/dashboard/VisitorFormQrCard";
 
 function DashboardView({
   mobileSidebarOpen,
@@ -21,8 +22,9 @@ function DashboardView({
   const router = useRouter();
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab") || "";
-  const isClientsView = currentTab === "clients" || currentTab === "guests";
+  const isClientsView = currentTab === "clients" || currentTab === "client" || currentTab === "guests";
   const isEmployeesView = currentTab === "employees";
+  const isQrView = currentTab === "qr";
 
   // Check auth and role guard: Users cannot access dashboard, redirected to /admin/form
   useEffect(() => {
@@ -88,6 +90,11 @@ function DashboardView({
               {/* Row 4: Bottom Dual Panels */}
               <BottomAnalyticsPanels />
             </>
+          )}
+
+          {/* QR Code Pop-Up Modal (Shown only as a popup when ?tab=qr) */}
+          {isQrView && (
+            <VisitorFormQrCard onClose={() => router.push("/admin/dashboard")} />
           )}
 
           {/* Minimalist Clean Footer (Changodar Campus removed) */}

@@ -49,8 +49,9 @@ export default function SaasSidebar({
   }, []);
 
   const isDashboardActive = currentPath === "/admin/dashboard" && !currentTab;
-  const isClientsActive = currentTab === "clients" || currentTab === "guests";
+  const isClientsActive = currentTab === "clients" || currentTab === "client" || currentTab === "guests";
   const isEmployeesActive = currentTab === "employees";
+  const isQrActive = currentTab === "qr";
   const isFormActive = currentPath === "/admin/form";
 
   const userInitial = currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U";
@@ -73,6 +74,12 @@ export default function SaasSidebar({
       href: "/admin/dashboard?tab=employees",
       icon: UserCheck,
       active: isEmployeesActive,
+    },
+    {
+      name: "Form QR Code",
+      href: "/admin/dashboard?tab=qr",
+      icon: QrCode,
+      active: isQrActive,
     },
     {
       name: "Event Form",

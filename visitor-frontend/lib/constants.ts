@@ -64,3 +64,63 @@ export const VISITOR_MODULES = [
 
 // Alias for backwards compatibility
 export const CRM_MODULES = VISITOR_MODULES;
+
+export const EMPLOYEE_DEPARTMENTS = [
+  "Director",
+  "Sales",
+  "Engineering",
+  "Automation & Panels",
+  "Management & Technical",
+  "Client Relations",
+  "Other",
+] as const;
+
+export const DEFAULT_EMPLOYEE_DEPARTMENT = "Sales";
+
+export const HERO_CONTENT = {
+  headingLine1: "Powering Industries",
+  headingLine2: "with Engineering Excellence",
+  subtitle:
+    "Beautifully connected. A premium architectural and engineering experience with smart electrical distribution and visitor automation.",
+  primaryCta: {
+    label: "Get Started",
+    href: "/admin/form",
+  },
+  secondaryCta: {
+    label: "Permanent QR Code",
+  },
+  plantImage: {
+    src: "/images/swati-plant-hd.jpg",
+    alt: "Swati Switchgears (India) Pvt. Ltd. Manufacturing Plant",
+  },
+  phoneMockup: {
+    splashEmblemSrc: "/images/swati-emblem.png",
+    splashEmblemAlt: "Swati Switchgears Emblem",
+    brandName: "SWATI",
+    brandSubtext: "Switchgears (India) Pvt. Ltd.",
+    panelBadge: "11KV 800A VCB HT Lineup",
+    panelImageSrc: "/images/swati-panel-hd.png",
+    panelImageAlt: "Swati 11KV 800A VCB HT Switchgear Panel Lineup",
+    panelFooter: "11KV HT Distribution",
+    frameOverlaySrc: "/images/phone-frame-overlay.png",
+    frameOverlayAlt: "Smartphone Chassis Bezel",
+  },
+  qrModal: {
+    title: "Swati Visitor Pass QR",
+    description: "Scan at factory gate for instant visitor clearance",
+    ctaLabel: "Register Guest Pass",
+    ctaHref: "/admin/form",
+  },
+} as const;
+
+export const VISITOR_QR_CONFIG = {
+  companyName: "Swati Switchgears (India) Pvt. Ltd.",
+  title: "Visitor Registration QR Code",
+  subtitle: "Scan with any mobile camera to open the Guest & Visitor Registration Form",
+  logoSrc: "/images/swati-emblem.png",
+  logoAlt: "Swati Switchgears (India) Pvt. Ltd. Logo",
+  targetPath: "/admin/form",
+  downloadFileName: "swati-visitor-form-qr.png",
+  downloadLabel: "Download PNG",
+  printLabel: "Print QR",
+} as const;

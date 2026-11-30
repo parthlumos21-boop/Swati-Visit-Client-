@@ -18,6 +18,7 @@ import {
   EyeOff,
   KeyRound
 } from "lucide-react";
+import { EMPLOYEE_DEPARTMENTS, DEFAULT_EMPLOYEE_DEPARTMENT } from "@/lib/constants";
 
 export interface EmployeeRecord {
   id: string;
@@ -50,6 +51,7 @@ export default function EmployeesCardGrid() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedDepartment, setSelectedDepartment] = useState<string>("All");
   
   // Track visible passwords on individual cards by ID
   const [visiblePasswords, setVisiblePasswords] = useState<{ [id: string]: boolean }>({});
@@ -67,7 +69,7 @@ export default function EmployeesCardGrid() {
     password: "",
     phone: "",
     role: "User",
-    department: "Sales & Engineering",
+    department: DEFAULT_EMPLOYEE_DEPARTMENT,
     status: "Active",
   });
 
@@ -81,7 +83,7 @@ export default function EmployeesCardGrid() {
     password: "",
     phone: "",
     role: "User",
-    department: "Sales & Engineering",
+    department: DEFAULT_EMPLOYEE_DEPARTMENT,
     status: "Active",
   });
 
@@ -146,7 +148,7 @@ export default function EmployeesCardGrid() {
         password: "",
         phone: "",
         role: "User",
-        department: "Sales & Engineering",
+        department: DEFAULT_EMPLOYEE_DEPARTMENT,
         status: "Active",
       });
       showToast(`Employee "${data.employee?.name}" added successfully`);
@@ -167,7 +169,7 @@ export default function EmployeesCardGrid() {
       password: emp.password || "Swati@123",
       phone: emp.phone || "",
       role: emp.role || "User",
-      department: emp.department || "Sales & Engineering",
+      department: emp.department || DEFAULT_EMPLOYEE_DEPARTMENT,
       status: emp.status || "Active",
     });
     setEditEmailValidationError(null);
@@ -230,8 +232,13 @@ export default function EmployeesCardGrid() {
     }
   };
 
-  // Search filter
+  // Search & Department filter
   const filteredEmployees = employees.filter((emp) => {
+    const matchesDepartment =
+      selectedDepartment === "All" ||
+      (emp.department || DEFAULT_EMPLOYEE_DEPARTMENT).toLowerCase() === selectedDepartment.toLowerCase();
+    if (!matchesDepartment) return false;
+
     const term = searchTerm.toLowerCase();
     return (
       emp.name.toLowerCase().includes(term) ||
@@ -246,9 +253,9 @@ export default function EmployeesCardGrid() {
     <div className="space-y-6 font-normal w-full select-none">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 flex items-center space-x-2 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-normal border border-slate-700 animate-in fade-in slide-in-from-top-3">
-          <Check className="w-4 h-4 text-emerald-400" />
-          <span>{toastMessage}</span>
+        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:top-5 sm:right-5 z-50 flex items-center space-x-2 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-normal border border-slate-700 animate-in fade-in slide-in-from-top-3">
+          <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+          <span className="truncate">{toastMessage}</span>
         </div>
       )}
 
@@ -285,17 +292,35 @@ export default function EmployeesCardGrid() {
         </div>
       </div>
 
-      {/* Clean Single Search Bar */}
+      {/* Clean Single-Row Search Bar & Department Filter */}
       <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
-        <div className="relative max-w-md w-full">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search employee by name, department, contact..."
-            className="w-full pl-9 pr-4 py-2 text-xs font-normal bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#DC2626] focus:border-[#DC2626] transition-all placeholder:text-slate-400"
-          />
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div className="relative flex-1 max-w-md w-full">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search employee by name, department, contact..."
+              className="w-full min-h-[40px] pl-9 pr-4 py-2 text-xs font-normal bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#DC2626] focus:border-[#DC2626] transition-all placeholder:text-slate-400"
+            />
+          </div>
+
+          <div className="w-full sm:w-52">
+            <select
+              aria-label="Filter by department"
+              value={selectedDepartment}
+              onChange={(e) => setSelectedDepartment(e.target.value)}
+              className="w-full min-h-[40px] px-3 py-2 text-xs font-normal bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#DC2626] focus:border-[#DC2626] transition-all cursor-pointer"
+            >
+              <option value="All">All Departments</option>
+              {EMPLOYEE_DEPARTMENTS.map((dept) => (
+                <option key={dept} value={dept}>
+                  {dept}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
 
@@ -377,7 +402,7 @@ export default function EmployeesCardGrid() {
                   {/* Department Pill */}
                   <div>
                     <span className="inline-block px-2.5 py-1 rounded-md text-[11px] font-normal bg-slate-50 border border-slate-200/80 text-slate-700">
-                      {emp.department || "Sales & Engineering"}
+                      {emp.department || DEFAULT_EMPLOYEE_DEPARTMENT}
                     </span>
                   </div>
 
@@ -459,8 +484,8 @@ export default function EmployeesCardGrid() {
 
       {/* Modal 1: Add Employee */}
       {addModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-xl space-y-4 animate-in zoom-in-95 duration-200 font-normal">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 border border-slate-200 shadow-xl space-y-4 animate-in zoom-in-95 duration-200 font-normal">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="text-base font-normal text-slate-900">Add New Employee</h2>
               <button
@@ -564,28 +589,28 @@ export default function EmployeesCardGrid() {
                 <select
                   value={formData.department}
                   onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-normal focus:outline-none focus:ring-1 focus:ring-[#DC2626] cursor-pointer"
+                  className="w-full min-h-[42px] px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-normal focus:outline-none focus:ring-1 focus:ring-[#DC2626] cursor-pointer"
                 >
-                  <option value="Sales & Engineering">Sales & Engineering</option>
-                  <option value="Automation & Panels">Automation & Panels</option>
-                  <option value="Management & Technical">Management & Technical</option>
-                  <option value="Client Relations">Client Relations</option>
-                  <option value="Other">Other</option>
+                  {EMPLOYEE_DEPARTMENTS.map((dept) => (
+                    <option key={dept} value={dept}>
+                      {dept}
+                    </option>
+                  ))}
                 </select>
               </div>
 
-              <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
+                  className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 rounded-xl bg-[#DC2626] text-white hover:bg-[#B91C1C] transition-colors shadow-2xs disabled:opacity-50"
+                  className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl bg-[#DC2626] text-white hover:bg-[#B91C1C] transition-colors shadow-2xs disabled:opacity-50"
                 >
                   {submitting ? "Saving..." : "Save Employee"}
                 </button>
@@ -597,8 +622,8 @@ export default function EmployeesCardGrid() {
 
       {/* Modal 2: Edit Employee */}
       {editModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-xl space-y-4 animate-in zoom-in-95 duration-200 font-normal">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 border border-slate-200 shadow-xl space-y-4 animate-in zoom-in-95 duration-200 font-normal">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="text-base font-normal text-slate-900">Edit Employee Details</h2>
               <button
@@ -698,13 +723,17 @@ export default function EmployeesCardGrid() {
                 <select
                   value={editFormData.department}
                   onChange={(e) => setEditFormData({ ...editFormData, department: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-normal focus:outline-none focus:ring-1 focus:ring-[#DC2626] cursor-pointer"
+                  className="w-full min-h-[42px] px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-normal focus:outline-none focus:ring-1 focus:ring-[#DC2626] cursor-pointer"
                 >
-                  <option value="Sales & Engineering">Sales & Engineering</option>
-                  <option value="Automation & Panels">Automation & Panels</option>
-                  <option value="Management & Technical">Management & Technical</option>
-                  <option value="Client Relations">Client Relations</option>
-                  <option value="Other">Other</option>
+                  {!EMPLOYEE_DEPARTMENTS.includes(editFormData.department as any) &&
+                    editFormData.department && (
+                      <option value={editFormData.department}>{editFormData.department}</option>
+                    )}
+                  {EMPLOYEE_DEPARTMENTS.map((dept) => (
+                    <option key={dept} value={dept}>
+                      {dept}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -714,25 +743,25 @@ export default function EmployeesCardGrid() {
                 <select
                   value={editFormData.status}
                   onChange={(e) => setEditFormData({ ...editFormData, status: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-normal focus:outline-none focus:ring-1 focus:ring-[#DC2626] cursor-pointer"
+                  className="w-full min-h-[42px] px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-normal focus:outline-none focus:ring-1 focus:ring-[#DC2626] cursor-pointer"
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
                 </select>
               </div>
 
-              <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setEditModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
+                  className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 rounded-xl bg-[#DC2626] text-white hover:bg-[#B91C1C] transition-colors shadow-2xs disabled:opacity-50"
+                  className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl bg-[#DC2626] text-white hover:bg-[#B91C1C] transition-colors shadow-2xs disabled:opacity-50"
                 >
                   {submitting ? "Updating..." : "Save Changes"}
                 </button>

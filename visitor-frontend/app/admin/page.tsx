@@ -49,14 +49,14 @@ export default function AdminLoginPage() {
 
   return (
     <div
-      className="min-h-[calc(100vh-140px)] flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50/60 font-sans"
+      className="min-h-[calc(100dvh-140px)] w-full flex flex-col justify-center items-center py-6 sm:py-12 px-3 sm:px-6 lg:px-8 bg-slate-50/60 font-sans"
       style={{
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
       }}
     >
       {/* Main Login Card */}
-      <div className="w-full max-w-[420px] bg-white rounded-[28px] sm:rounded-[32px] p-7 sm:p-9 shadow-[0_12px_45px_rgba(0,0,0,0.08)] border border-slate-100 text-center">
+      <div className="w-full max-w-[420px] bg-white rounded-2xl sm:rounded-[32px] p-5 sm:p-9 shadow-[0_12px_45px_rgba(0,0,0,0.08)] border border-slate-100 text-center">
         
         {/* Centered Swati Logo & Typography Lockup */}
         <div className="flex flex-col items-center justify-center text-center select-none pt-1">
@@ -123,11 +123,12 @@ export default function AdminLoginPage() {
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@support.com or name@swatiswitchgears.com"
-                className="block w-full pl-10 pr-3.5 py-3 text-sm font-normal text-slate-800 bg-transparent focus:outline-none placeholder:text-slate-400 font-sans"
+                placeholder="name@swatiswitchgears.com"
+                className="block w-full min-h-[44px] pl-10 pr-3.5 py-2.5 sm:py-3 text-sm font-normal text-slate-800 bg-transparent focus:outline-none placeholder:text-slate-400 font-sans"
               />
             </div>
           </div>
@@ -147,11 +148,12 @@ export default function AdminLoginPage() {
               <input
                 id="password"
                 type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="block w-full pl-10 pr-10 py-3 text-sm font-normal text-slate-800 bg-transparent focus:outline-none placeholder:text-slate-400 tracking-wider font-sans"
+                className="block w-full min-h-[44px] pl-10 pr-11 py-2.5 sm:py-3 text-sm font-normal text-slate-800 bg-transparent focus:outline-none placeholder:text-slate-400 tracking-wider font-sans"
               />
               <button
                 type="button"

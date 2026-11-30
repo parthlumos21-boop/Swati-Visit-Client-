@@ -2,11 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import pool from "@/lib/db";
 import crypto from "crypto";
 
-// GET /api/clients - Retrieve all clients with employee, added_by, date_added, interests
+const CLIENT_SELECT_COLUMNS = `
+  id, client_name, mobile, email,
+  TO_CHAR(event_date, 'YYYY-MM-DD') AS event_date,
+  relationship, interests, visit_rating, staff_rating, comments,
+  pass_number, status, added_by,
+  TO_CHAR(date_added, 'YYYY-MM-DD') AS date_added,
+  created_at, updated_at
+`;
+
+// GET /api/clients - Retrieve all clients with added_by, visit date, interests
 export async function GET() {
   try {
     const result = await pool.query(
-      "SELECT * FROM clients ORDER BY date_added DESC, created_at DESC;"
+      `SELECT ${CLIENT_SELECT_COLUMNS} FROM clients ORDER BY date_added DESC, created_at DESC;`
     );
     return NextResponse.json({ success: true, clients: result.rows, total: result.rowCount });
   } catch (error: any) {
@@ -31,7 +40,6 @@ export async function POST(req: NextRequest) {
       date_added,
       relationship,
       interests,
-      employee = "Keval V Shah",
       added_by = "Admin",
       visit_rating = 5,
       staff_rating = 5,
@@ -54,9 +62,9 @@ export async function POST(req: NextRequest) {
       INSERT INTO clients (
         id, client_name, mobile, email, event_date, relationship,
         interests, visit_rating, staff_rating, comments, pass_number, status,
-        employee, added_by, date_added
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'registered', $12, $13, $14)
-      RETURNING *;
+        added_by, date_added
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'registered', $12, $13)
+      RETURNING ${CLIENT_SELECT_COLUMNS};
     `;
 
     const values = [
@@ -71,7 +79,6 @@ export async function POST(req: NextRequest) {
       Number(staff_rating) || 5,
       comments || "",
       pass_number,
-      employee || "Keval V Shah",
       added_by || "Admin",
       effectiveDateAdded,
     ];
@@ -107,9 +114,10 @@ export async function PUT(req: NextRequest) {
       email,
       relationship,
       interests,
-      employee,
       added_by,
       date_added,
+      visit_rating,
+      staff_rating,
       comments,
     } = body;
 
@@ -130,13 +138,14 @@ export async function PUT(req: NextRequest) {
         email = COALESCE($3, email),
         relationship = COALESCE($4, relationship),
         interests = COALESCE($5, interests),
-        employee = COALESCE($6, employee),
-        added_by = COALESCE($7, added_by),
-        date_added = COALESCE($8, date_added),
-        comments = COALESCE($9, comments),
+        added_by = COALESCE($6, added_by),
+        date_added = COALESCE($7, date_added),
+        visit_rating = COALESCE($8, visit_rating),
+        staff_rating = COALESCE($9, staff_rating),
+        comments = COALESCE($10, comments),
         updated_at = CURRENT_TIMESTAMP
-      WHERE id = $10
-      RETURNING *;
+      WHERE id = $11
+      RETURNING ${CLIENT_SELECT_COLUMNS};
     `;
 
     const values = [
@@ -145,9 +154,10 @@ export async function PUT(req: NextRequest) {
       email ? email.trim() : null,
       relationship ? relationship.trim() : null,
       formattedInterests,
-      employee ? employee.trim() : null,
       added_by ? added_by.trim() : null,
       date_added || null,
+      visit_rating !== undefined ? Number(visit_rating) : null,
+      staff_rating !== undefined ? Number(staff_rating) : null,
       comments !== undefined ? comments : null,
       id,
     ];
