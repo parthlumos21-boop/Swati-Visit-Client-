@@ -86,22 +86,22 @@ export default function VisitorFormQrCard({ onClose }: VisitorFormQrCardProps) {
       aria-modal="true"
       aria-label={VISITOR_QR_CONFIG.title}
     >
-      <div className="relative bg-white rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 border border-slate-200 shadow-2xl text-center space-y-5 animate-in zoom-in-95 duration-150 font-normal print:shadow-none print:border-none">
+      <div className="relative bg-white rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-8 border border-slate-200 shadow-2xl text-center space-y-4 sm:space-y-5 animate-in zoom-in-95 duration-150 font-normal print:shadow-none print:border-none">
         {/* Top-Right Close Button */}
         {onClose && (
           <button
             type="button"
             onClick={onClose}
             aria-label="Close QR popup"
-            className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors print:hidden"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors print:hidden"
           >
             <X className="w-4 h-4" />
           </button>
         )}
 
         {/* Swati Logo & Company Name */}
-        <div className="flex flex-col items-center space-y-2.5 pt-1">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 relative flex items-center justify-center">
+        <div className="flex flex-col items-center space-y-2 pt-1">
+          <div className="w-14 h-14 sm:w-20 sm:h-20 relative flex items-center justify-center">
             <Image
               src={VISITOR_QR_CONFIG.logoSrc}
               alt={VISITOR_QR_CONFIG.logoAlt}
@@ -112,8 +112,8 @@ export default function VisitorFormQrCard({ onClose }: VisitorFormQrCardProps) {
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="space-y-1 px-4">
-            <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
+          <div className="space-y-1 px-2 sm:px-4">
+            <h2 className="text-sm sm:text-lg font-semibold text-slate-900 tracking-tight">
               {VISITOR_QR_CONFIG.companyName}
             </h2>
             <p className="text-xs text-slate-500 font-normal">
@@ -125,7 +125,7 @@ export default function VisitorFormQrCard({ onClose }: VisitorFormQrCardProps) {
         {/* Scannable QR Code with Centered Swati Logo */}
         <div
           ref={qrWrapperRef}
-          className="inline-flex items-center justify-center p-4 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200/80 mx-auto"
+          className="inline-flex items-center justify-center p-3 sm:p-5 bg-slate-50 rounded-2xl border border-slate-200/80 mx-auto max-w-full"
         >
           {formUrl ? (
             <QRCodeCanvas
@@ -141,10 +141,10 @@ export default function VisitorFormQrCard({ onClose }: VisitorFormQrCardProps) {
                 width: 48,
                 excavate: true,
               }}
-              className="w-[200px] h-[200px] sm:w-[240px] sm:h-[240px]"
+              className="w-[180px] h-[180px] sm:w-[240px] sm:h-[240px] max-w-full"
             />
           ) : (
-            <div className="w-[200px] h-[200px] sm:w-[240px] sm:h-[240px] flex items-center justify-center text-xs text-slate-400">
+            <div className="w-[180px] h-[180px] sm:w-[240px] sm:h-[240px] flex items-center justify-center text-xs text-slate-400">
               Generating QR...
             </div>
           )}

@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-2">1. Introduction</h2>
             <p>
-              {SITE_CONFIG.company} (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) operates the public visitor website at <code>https://visitor.swaticrm.com</code>. This Privacy Policy informs visitors of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.
+              {SITE_CONFIG.company} (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) operates the public visitor website at <code>https://swativisit.swaticrm.com</code>. This Privacy Policy informs visitors of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.
             </p>
           </section>
 

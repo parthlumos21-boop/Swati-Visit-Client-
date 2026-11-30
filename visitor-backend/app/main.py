@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="Dedicated public visitor API for Swati CRM (https://visitor.swaticrm.com)",
+    description="Dedicated public visitor API for Swati CRM (https://swativisit.swaticrm.com)",
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     docs_url=f"{settings.API_V1_STR}/docs",
     redoc_url=f"{settings.API_V1_STR}/redoc",

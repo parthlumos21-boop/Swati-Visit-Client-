@@ -132,7 +132,7 @@ export default function Footer() {
             <Link href="/terms" className="hover:text-slate-400 transition">
               Terms &amp; Conditions
             </Link>
-            <span className="text-slate-600">visitor.swaticrm.com</span>
+            <span className="text-slate-600">swativisit.swaticrm.com</span>
           </div>
         </div>
       </div>

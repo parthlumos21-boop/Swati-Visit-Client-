@@ -21,7 +21,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-2">1. Agreement to Terms</h2>
             <p>
-              By accessing the website at <code>https://visitor.swaticrm.com</code>, you agree to be bound by these terms of service, all applicable laws and regulations in India and international jurisdictions, and agree that you are responsible for compliance with any applicable local laws.
+              By accessing the website at <code>https://swativisit.swaticrm.com</code>, you agree to be bound by these terms of service, all applicable laws and regulations in India and international jurisdictions, and agree that you are responsible for compliance with any applicable local laws.
             </p>
           </section>
 

@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/swati-living/Navbar";
 import Footer from "@/components/layout/Footer";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   themeColor: "#1c5b59",
@@ -24,7 +31,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Swati Switchgears Pvt. Ltd." }],
   creator: "Swati Switchgears Pvt. Ltd.",
-  metadataBase: new URL("https://visitor.swaticrm.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://swativisit.swaticrm.com"),
   icons: {
     icon: "/swati-emblem.png",
     shortcut: "/swati-emblem.png",
@@ -33,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Swati | Powering Industries with Engineering Excellence",
     description: "Beautifully connected. A premium architectural and technology experience.",
-    url: "https://visitor.swaticrm.com",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://swativisit.swaticrm.com",
     siteName: "Swati",
     locale: "en_US",
     type: "website",
@@ -47,7 +54,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased">
+      <body className={`${inter.className} min-h-screen flex flex-col bg-white text-slate-900 antialiased`}>
         <Navbar />
         <main className="flex-1 w-full">{children}</main>
         <Footer />

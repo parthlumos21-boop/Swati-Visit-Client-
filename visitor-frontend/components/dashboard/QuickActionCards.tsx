@@ -2,14 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { FileText, Users, Calendar, ArrowRight } from "lucide-react";
+import { QrCode, Users, Calendar, ArrowRight } from "lucide-react";
 
 export default function QuickActionCards() {
   const actions = [
     {
-      title: "Event Form",
-      href: "/admin/form",
-      icon: FileText,
+      title: "New Appointments",
+      href: "/admin/dashboard?tab=appointments",
+      icon: Calendar,
       iconColor: "text-[#DC2626]",
     },
     {
@@ -19,9 +19,9 @@ export default function QuickActionCards() {
       iconColor: "text-slate-600",
     },
     {
-      title: "New Appointments",
-      href: "/admin/dashboard?tab=appointments",
-      icon: Calendar,
+      title: "Form QR Code",
+      href: "/admin/dashboard?tab=qr",
+      icon: QrCode,
       iconColor: "text-slate-600",
     },
   ];

@@ -90,10 +90,10 @@ export const HERO_CONTENT = {
     label: "Permanent QR Code",
   },
   plantImage: {
-    src: "/images/swati-plant-hd.jpg",
+    src: "/images/swati-plant-studio.jpg",
     alt: "Swati Switchgears (India) Pvt. Ltd. Manufacturing Plant",
   },
-  phoneMockup: {
+  tabletMockup: {
     splashEmblemSrc: "/images/swati-emblem.png",
     splashEmblemAlt: "Swati Switchgears Emblem",
     brandName: "SWATI",
@@ -102,14 +102,8 @@ export const HERO_CONTENT = {
     panelImageSrc: "/images/swati-panel-hd.png",
     panelImageAlt: "Swati 11KV 800A VCB HT Switchgear Panel Lineup",
     panelFooter: "11KV HT Distribution",
-    frameOverlaySrc: "/images/phone-frame-overlay.png",
-    frameOverlayAlt: "Smartphone Chassis Bezel",
-  },
-  qrModal: {
-    title: "Swati Visitor Pass QR",
-    description: "Scan at factory gate for instant visitor clearance",
-    ctaLabel: "Register Guest Pass",
-    ctaHref: "/admin/form",
+    frameOverlaySrc: "/images/tablet-frame-overlay.png",
+    frameOverlayAlt: "Swati Tablet Display Bezel",
   },
 } as const;
 
@@ -124,3 +118,31 @@ export const VISITOR_QR_CONFIG = {
   downloadLabel: "Download PNG",
   printLabel: "Print QR",
 } as const;
+
+export const APPOINTMENT_TIME_SLOTS = [
+  "09:00 AM",
+  "09:30 AM",
+  "10:00 AM",
+  "10:30 AM",
+  "11:00 AM",
+  "11:30 AM",
+  "12:00 PM",
+  "12:30 PM",
+  "01:00 PM",
+  "02:00 PM",
+  "02:30 PM",
+  "03:00 PM",
+  "03:30 PM",
+  "04:00 PM",
+  "04:30 PM",
+  "05:00 PM",
+  "05:30 PM",
+  "06:00 PM",
+] as const;
+
+export const APPOINTMENT_STATUS_OPTIONS = [
+  "Scheduled",
+  "Completed",
+  "Rescheduled",
+  "Cancelled",
+] as const;

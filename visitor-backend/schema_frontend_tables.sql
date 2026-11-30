@@ -33,6 +33,24 @@ CREATE TABLE IF NOT EXISTS clients (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS appointments (
+  id VARCHAR(36) PRIMARY KEY,
+  sr_no VARCHAR(30) UNIQUE NOT NULL,
+  client_name VARCHAR(150) NOT NULL,
+  location VARCHAR(200) NOT NULL,
+  contact_number VARCHAR(20) NOT NULL,
+  reference_type VARCHAR(50) NOT NULL DEFAULT 'Walk-in Client',
+  internal_reference VARCHAR(150) DEFAULT '',
+  appointment_date DATE NOT NULL,
+  appointment_time VARCHAR(30) NOT NULL,
+  requirements TEXT DEFAULT '',
+  remark TEXT DEFAULT '',
+  status VARCHAR(30) DEFAULT 'Scheduled',
+  added_by VARCHAR(150) DEFAULT 'Admin',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Seed initial Admin user for /admin login
 INSERT INTO employees (id, name, email, phone, department, designation, status, role, password)
 VALUES (

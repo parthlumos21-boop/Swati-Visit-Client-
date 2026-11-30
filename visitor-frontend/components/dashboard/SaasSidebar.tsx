@@ -20,6 +20,7 @@ import {
 interface SaasSidebarProps {
   currentPath?: string;
   currentTab?: string;
+  currentView?: string;
   isMobileOpen?: boolean;
   onMobileClose?: () => void;
 }
@@ -27,6 +28,7 @@ interface SaasSidebarProps {
 export default function SaasSidebar({
   currentPath = "/admin/dashboard",
   currentTab = "",
+  currentView = "",
   isMobileOpen = false,
   onMobileClose,
 }: SaasSidebarProps) {
@@ -50,9 +52,10 @@ export default function SaasSidebar({
 
   const isDashboardActive = currentPath === "/admin/dashboard" && !currentTab;
   const isClientsActive = currentTab === "clients" || currentTab === "client" || currentTab === "guests";
+  const isAppointmentsActive = currentTab === "appointments" && currentView !== "records";
+  const isAppointmentRecordsActive = currentTab === "appointments" && currentView === "records";
   const isEmployeesActive = currentTab === "employees";
   const isQrActive = currentTab === "qr";
-  const isFormActive = currentPath === "/admin/form";
 
   const userInitial = currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U";
 
@@ -70,6 +73,20 @@ export default function SaasSidebar({
       active: isClientsActive,
     },
     {
+      name: "Appointments",
+      href: "/admin/dashboard?tab=appointments",
+      icon: Calendar,
+      active: isAppointmentsActive,
+      subItems: [
+        {
+          name: "Appointment Record",
+          href: "/admin/dashboard?tab=appointments&view=records",
+          icon: FileText,
+          active: isAppointmentRecordsActive,
+        },
+      ],
+    },
+    {
       name: "Employees",
       href: "/admin/dashboard?tab=employees",
       icon: UserCheck,
@@ -80,12 +97,6 @@ export default function SaasSidebar({
       href: "/admin/dashboard?tab=qr",
       icon: QrCode,
       active: isQrActive,
-    },
-    {
-      name: "Event Form",
-      href: "/admin/form",
-      icon: FileText,
-      active: isFormActive,
     },
   ];
 
@@ -130,19 +141,43 @@ export default function SaasSidebar({
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
-            <Link
-              key={item.name}
-              href={item.href}
-              onClick={onMobileClose}
-              className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-normal transition-all ${
-                item.active
-                  ? "bg-[#DC2626] text-white shadow-xs"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-              }`}
-            >
-              <Icon className={`w-4 h-4 ${item.active ? "text-white" : "text-slate-400"}`} />
-              <span>{item.name}</span>
-            </Link>
+            <div key={item.name}>
+              <Link
+                href={item.href}
+                onClick={onMobileClose}
+                className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-normal transition-all ${
+                  item.active
+                    ? "bg-[#DC2626] text-white shadow-xs"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${item.active ? "text-white" : "text-slate-400"}`} />
+                <span>{item.name}</span>
+              </Link>
+
+              {item.subItems && item.subItems.length > 0 && (
+                <div className="ml-5 pl-3 mt-1 space-y-1 border-l border-slate-200">
+                  {item.subItems.map((sub) => {
+                    const SubIcon = sub.icon;
+                    return (
+                      <Link
+                        key={sub.name}
+                        href={sub.href}
+                        onClick={onMobileClose}
+                        className={`flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-normal transition-all ${
+                          sub.active
+                            ? "bg-red-50 text-[#DC2626] font-medium"
+                            : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                        }`}
+                      >
+                        <SubIcon className={`w-3.5 h-3.5 ${sub.active ? "text-[#DC2626]" : "text-slate-400"}`} />
+                        <span>{sub.name}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           );
         })}
       </div>

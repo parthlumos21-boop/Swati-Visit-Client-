@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     BACKEND_CORS_ORIGINS: Union[List[str], str] = [
         "http://localhost:3050",
         "http://127.0.0.1:3050",
+        "https://swativisit.swaticrm.com",
         "https://visitor.swaticrm.com",
     ]
 

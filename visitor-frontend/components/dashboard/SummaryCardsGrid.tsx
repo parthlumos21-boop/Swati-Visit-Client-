@@ -7,13 +7,18 @@ import { Users, Star, Bell, Calendar } from "lucide-react";
 export default function SummaryCardsGrid() {
   const [totalCount, setTotalCount] = useState<number>(34);
   const [avgRating, setAvgRating] = useState<string>("4.9 ★");
+  const [appointmentsCount, setAppointmentsCount] = useState<number>(0);
 
   useEffect(() => {
     async function fetchClientMetrics() {
       try {
-        const res = await fetch("/api/clients");
-        if (res.ok) {
-          const json = await res.json();
+        const [clientsRes, appointmentsRes] = await Promise.all([
+          fetch("/api/clients"),
+          fetch("/api/appointments"),
+        ]);
+
+        if (clientsRes.ok) {
+          const json = await clientsRes.json();
           const data = Array.isArray(json) ? json : (json.clients || []);
           if (Array.isArray(data) && data.length > 0) {
             setTotalCount(data.length);
@@ -26,6 +31,12 @@ export default function SummaryCardsGrid() {
               setAvgRating(`${avg.toFixed(1)} ★`);
             }
           }
+        }
+
+        if (appointmentsRes.ok) {
+          const aptJson = await appointmentsRes.json();
+          const aptList = Array.isArray(aptJson?.appointments) ? aptJson.appointments : [];
+          setAppointmentsCount(aptList.length);
         }
       } catch (err) {
         console.error("Failed to fetch dynamic metrics:", err);
@@ -68,12 +79,12 @@ export default function SummaryCardsGrid() {
       waveColor: "#FED7AA",
     },
     {
-      id: "new_reg",
-      title: "New Registration",
-      value: "Event Form",
+      id: "appointments",
+      title: "Appointments",
+      value: String(appointmentsCount),
       isLink: true,
-      href: "/admin/form",
-      subtext: "Quick guest check-in",
+      href: "/admin/dashboard?tab=appointments",
+      subtext: "Scheduled client meetings",
       subtextPositive: false,
       icon: Calendar,
       iconBg: "bg-emerald-50 text-emerald-600",

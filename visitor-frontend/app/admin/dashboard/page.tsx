@@ -10,7 +10,8 @@ import RecentRegistrationsList from "@/components/dashboard/RecentRegistrationsL
 import BottomAnalyticsPanels from "@/components/dashboard/BottomAnalyticsPanels";
 import ClientsDirectoryTable from "@/components/dashboard/ClientsDirectoryTable";
 import EmployeesCardGrid from "@/components/dashboard/EmployeesCardGrid";
-import VisitorFormQrCard from "@/components/dashboard/VisitorFormQrCard";
+import AppointmentsSection from "@/components/dashboard/AppointmentsSection";
+import VisitorFormQrCard from "@/components/shared/VisitorFormQrCard";
 
 function DashboardView({
   mobileSidebarOpen,
@@ -22,7 +23,9 @@ function DashboardView({
   const router = useRouter();
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab") || "";
+  const currentView = searchParams.get("view") || "";
   const isClientsView = currentTab === "clients" || currentTab === "client" || currentTab === "guests";
+  const isAppointmentsView = currentTab === "appointments";
   const isEmployeesView = currentTab === "employees";
   const isQrView = currentTab === "qr";
 
@@ -53,6 +56,7 @@ function DashboardView({
       <SaasSidebar
         currentPath="/admin/dashboard"
         currentTab={currentTab}
+        currentView={currentView}
         isMobileOpen={mobileSidebarOpen}
         onMobileClose={() => setMobileSidebarOpen(false)}
       />
@@ -72,6 +76,9 @@ function DashboardView({
           {isClientsView ? (
             /* Live PostgreSQL Clients Directory View */
             <ClientsDirectoryTable />
+          ) : isAppointmentsView ? (
+            /* Live PostgreSQL Appointments View */
+            <AppointmentsSection initialView={currentView === "records" ? "records" : "form"} />
           ) : isEmployeesView ? (
             /* Card-Wise Live PostgreSQL Employees Directory View */
             <EmployeesCardGrid />
