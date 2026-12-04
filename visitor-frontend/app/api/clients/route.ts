@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import pool from "@/lib/db";
 import crypto from "crypto";
 
+export const dynamic = "force-dynamic";
+
 const CLIENT_SELECT_COLUMNS = `
   id, client_name, mobile, email,
   TO_CHAR(event_date, 'YYYY-MM-DD') AS event_date,

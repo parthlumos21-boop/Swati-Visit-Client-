@@ -11,6 +11,16 @@ import BottomAnalyticsPanels from "@/components/dashboard/BottomAnalyticsPanels"
 import ClientsDirectoryTable from "@/components/dashboard/ClientsDirectoryTable";
 import EmployeesCardGrid from "@/components/dashboard/EmployeesCardGrid";
 import AppointmentsSection from "@/components/dashboard/AppointmentsSection";
+import AddAccountWorkspace from "@/components/dashboard/accounts/AddAccountWorkspace";
+import SearchAccountWorkspace from "@/components/dashboard/accounts/SearchAccountWorkspace";
+import AccountDetailWorkspace from "@/components/dashboard/accounts/AccountDetailWorkspace";
+import MyAccountsWorkspace from "@/components/dashboard/accounts/MyAccountsWorkspace";
+import MyDealsWorkspace from "@/components/dashboard/accounts/MyDealsWorkspace";
+import GenerateQuotationWorkspace from "@/components/dashboard/quotations/GenerateQuotationWorkspace";
+import ViewQuotationsWorkspace from "@/components/dashboard/quotations/ViewQuotationsWorkspace";
+import QuotationDetailWorkspace from "@/components/dashboard/quotations/QuotationDetailWorkspace";
+import QuotationRevisionHistoryWorkspace from "@/components/dashboard/quotations/QuotationRevisionHistoryWorkspace";
+import UploadQuotationWorkspace from "@/components/dashboard/quotations/UploadQuotationWorkspace";
 import VisitorFormQrCard from "@/components/shared/VisitorFormQrCard";
 
 function DashboardView({
@@ -22,27 +32,57 @@ function DashboardView({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [authorized, setAuthorized] = useState(false);
   const currentTab = searchParams.get("tab") || "";
   const currentView = searchParams.get("view") || "";
+  const accountId = searchParams.get("id") || "";
+  const fromView = searchParams.get("from") || "search-account";
   const isClientsView = currentTab === "clients" || currentTab === "client" || currentTab === "guests";
-  const isAppointmentsView = currentTab === "appointments";
+  const isCrmView =
+    currentTab === "crm" ||
+    (currentTab === "appointments" &&
+      (currentView === "add-account" ||
+        currentView === "search-account" ||
+        currentView === "my-account" ||
+        currentView === "account-detail"));
+  const isQuotationsView = currentTab === "quotations";
+  const isFullWidthView = isCrmView || isQuotationsView;
+  const isAppointmentsView = currentTab === "appointments" && !isCrmView;
   const isEmployeesView = currentTab === "employees";
   const isQrView = currentTab === "qr";
 
-  // Check auth and role guard: Users cannot access dashboard, redirected to /admin/form
+  // Authenticated Admin & User guard: redirect unauthenticated to /admin,
+  // and restrict Employees management (?tab=employees) to Admin only
   useEffect(() => {
     try {
       const stored = localStorage.getItem("swati_auth_user");
-      if (stored) {
-        const user = JSON.parse(stored);
-        if (user.role && user.role.toLowerCase() === "user") {
-          router.replace("/admin/form");
-        }
+      if (!stored) {
+        router.replace("/admin");
+        return;
       }
-    } catch (e) {
-      // ignore
+      const user = JSON.parse(stored);
+      const roleLower = String(user?.role || "").toLowerCase();
+      if (!roleLower) {
+        router.replace("/admin");
+        return;
+      }
+      if (isEmployeesView && roleLower !== "admin") {
+        router.replace("/admin/dashboard?tab=crm&view=my-account");
+        return;
+      }
+      setAuthorized(true);
+    } catch {
+      router.replace("/admin");
     }
-  }, [router]);
+  }, [router, isEmployeesView]);
+
+  if (!authorized) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-xs text-slate-400 font-normal">
+        Verifying admin access...
+      </div>
+    );
+  }
 
   return (
     <div 
@@ -65,17 +105,59 @@ function DashboardView({
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
         
         {/* Sticky Header inside main viewport */}
-        <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto">
+        <div
+          className={`sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 ${
+            isFullWidthView ? "px-3 sm:px-5" : "px-4 sm:px-6 lg:px-8"
+          }`}
+        >
+          <div className={isFullWidthView ? "w-full max-w-none" : "max-w-7xl mx-auto"}>
             <SaasHeader onOpenMobileMenu={() => setMobileSidebarOpen(true)} />
           </div>
         </div>
 
         {/* Scrollable Dashboard Content */}
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 space-y-6 max-w-7xl mx-auto w-full font-normal">
+        <main
+          className={
+            isFullWidthView
+              ? "flex-1 px-2 sm:px-4 lg:px-5 py-3 sm:py-4 w-full max-w-none font-normal"
+              : "flex-1 px-4 sm:px-6 lg:px-8 py-6 space-y-6 max-w-7xl mx-auto w-full font-normal"
+          }
+        >
           {isClientsView ? (
             /* Live PostgreSQL Clients Directory View */
             <ClientsDirectoryTable />
+          ) : isQuotationsView ? (
+            currentView === "revisions" && accountId ? (
+              <QuotationRevisionHistoryWorkspace quotationId={accountId} />
+            ) : currentView === "detail" && accountId ? (
+              <QuotationDetailWorkspace quotationId={accountId} />
+            ) : currentView === "upload" ? (
+              <UploadQuotationWorkspace />
+            ) : currentView === "generate" ? (
+              <GenerateQuotationWorkspace editQuotationId={accountId || undefined} />
+            ) : (
+              <ViewQuotationsWorkspace />
+            )
+          ) : isCrmView ? (
+            currentView === "account-detail" && accountId ? (
+              /* Live PostgreSQL Account 360 Detail Workspace */
+              <AccountDetailWorkspace accountId={accountId} fromView={fromView} />
+            ) : currentView === "search-account" ? (
+              /* Live PostgreSQL Search Account Table Workspace */
+              <SearchAccountWorkspace mode="all" />
+            ) : currentView === "my-account" ? (
+              /* Live PostgreSQL My Accounts Workspace */
+              <MyAccountsWorkspace />
+            ) : currentView === "my-deals" ? (
+              /* Live PostgreSQL My Deals Table Workspace */
+              <MyDealsWorkspace />
+            ) : (
+              /* Enterprise CRM Add / Edit Account Workspace */
+              <AddAccountWorkspace
+                editAccountId={accountId || undefined}
+                fromView={fromView}
+              />
+            )
           ) : isAppointmentsView ? (
             /* Live PostgreSQL Appointments View */
             <AppointmentsSection initialView={currentView === "records" ? "records" : "form"} />

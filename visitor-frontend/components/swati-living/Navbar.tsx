@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ExternalLink } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/constants";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -27,32 +28,29 @@ export default function Navbar() {
       <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="flex items-center justify-between h-20 sm:h-24">
           
-          {/* Logo with Official Emblem (Transparent, No White Background) & Brand Wordmark */}
-          <Link href="/" className="flex items-center space-x-2.5 xs:space-x-3.5 sm:space-x-4 group select-none min-w-0" aria-label="Swati Home">
-            {/* Circular Emblem - White Background Removed as Requested */}
-            <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] flex items-center justify-center overflow-hidden flex-shrink-0 group-hover:scale-105 transition-all">
+          {/* Logo with Official Emblem & Crisp Responsive Brand Text */}
+          <Link href="/" className="flex items-center space-x-2.5 sm:space-x-3.5 group select-none min-w-0" aria-label="Swati Home">
+            {/* Circular Emblem */}
+            <div className="w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 flex items-center justify-center overflow-hidden flex-shrink-0 group-hover:scale-105 transition-all">
               <Image
                 src="/images/swati-emblem.png"
-                alt="Swati Switchgears (India) Pvt. Ltd. Emblem"
-                width={72}
-                height={72}
+                alt={`${SITE_CONFIG.brandWordmark} ${SITE_CONFIG.brandSubtext} Emblem`}
+                width={56}
+                height={56}
                 priority
                 unoptimized
                 className="w-full h-full object-contain filter drop-shadow-sm"
               />
             </div>
 
-            {/* Brand Logo Image as per Official Brand Identity - Increased Size */}
-            <div className="flex items-center min-w-0">
-              <Image
-                src="/images/swati-official-logo.png"
-                alt="Swati Switchgears (India) Pvt. Ltd."
-                width={220}
-                height={70}
-                priority
-                unoptimized
-                className="h-11 xs:h-12 sm:h-14 md:h-16 w-auto object-contain"
-              />
+            {/* Crisp Responsive Brand Text */}
+            <div className="flex flex-col justify-center min-w-0">
+              <span className="text-lg sm:text-xl md:text-2xl font-black text-[#DC2626] tracking-tight leading-none">
+                {SITE_CONFIG.brandWordmark}
+              </span>
+              <span className="text-[11px] sm:text-xs md:text-[13px] font-semibold text-slate-700 tracking-wide leading-tight mt-0.5 truncate">
+                {SITE_CONFIG.brandSubtext}
+              </span>
             </div>
           </Link>
 

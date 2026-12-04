@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import pool from "@/lib/db";
 import crypto from "crypto";
 
+export const dynamic = "force-dynamic";
+
 const APPOINTMENTS_TABLE_SQL = `
   CREATE TABLE IF NOT EXISTS appointments (
     id VARCHAR(36) PRIMARY KEY,

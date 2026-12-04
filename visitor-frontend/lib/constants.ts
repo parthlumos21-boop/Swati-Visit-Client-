@@ -3,10 +3,14 @@ export const SITE_CONFIG = {
   tagline: "Enterprise Visitor Management for Swati Switchgears",
   description: "Seamless guest check-in, contractor pass issuance, and visit tracking for Swati Switchgears industrial facilities.",
   company: "Swati Switchgears Pvt. Ltd.",
+  brandWordmark: "SWATI",
+  brandSubtext: "Switchgears (India) Pvt. Ltd.",
   crmLoginUrl: process.env.NEXT_PUBLIC_CRM_LOGIN_URL || "https://crm.swaticrm.com/login",
   supportEmail: "sales@swatiswitchgears.com",
   supportPhone: "+91 (0265) 263-8000",
-  address: "Plot No. 128/A, GIDC Industrial Estate, Makarpura, Vadodara - 390010, Gujarat, India",
+  address: "Swati Switchgears (India) Pvt Ltd, 36 Subhlaxmi Industrial Estate, Vil Moraiya, Changodar, Ahmedabad, Gujarat 382213, India",
+  addressMapUrl:
+    "https://www.google.com/maps/place/Swati+Switchgears+(India)+Pvt+Ltd/@22.9173908,72.4323044,17z/data=!3m1!4b1!4m6!3m5!1s0x395e90dbaaaaaaa3:0xe73fbe741ca5643e!8m2!3d22.9173859!4d72.4371753!16s%2Fg%2F11bxg02_sg?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
 };
 
 export const NAV_LINKS = [
@@ -98,10 +102,9 @@ export const HERO_CONTENT = {
     splashEmblemAlt: "Swati Switchgears Emblem",
     brandName: "SWATI",
     brandSubtext: "Switchgears (India) Pvt. Ltd.",
-    panelBadge: "11KV 800A VCB HT Lineup",
-    panelImageSrc: "/images/swati-panel-hd.png",
-    panelImageAlt: "Swati 11KV 800A VCB HT Switchgear Panel Lineup",
-    panelFooter: "11KV HT Distribution",
+    panelBadge: "33KV INDOOR HT PANEL",
+    panelImageSrc: "/images/swati-panel-tablet.png",
+    panelImageAlt: "Swati 33KV INDOOR HT PANEL",
     frameOverlaySrc: "/images/tablet-frame-overlay.png",
     frameOverlayAlt: "Swati Tablet Display Bezel",
   },
@@ -145,4 +148,153 @@ export const APPOINTMENT_STATUS_OPTIONS = [
   "Completed",
   "Rescheduled",
   "Cancelled",
+] as const;
+
+export const ADMIN_LOGIN_CONTENT = {
+  logoSrc: "/images/swati-emblem.png",
+  logoAlt: "Swati Switchgears (India) Pvt. Ltd. Emblem",
+  heading: "Sign In to Swati",
+  subtitle: "Access your admin or user portal",
+  backLabel: "← Back to Home",
+  backHref: "/",
+} as const;
+
+export const ACCOUNT_WORKFLOW_STEPS = [
+  { id: 1, key: "account", title: "Account Basic Details", subtitle: "Account, customer & project details" },
+  { id: 2, key: "contacts", title: "Contacts", subtitle: "Key stakeholders & contacts" },
+] as const;
+
+export const ACCOUNT_VERTICALS = [
+  "Swati",
+  "Lumos",
+] as const;
+
+export const ACCOUNT_SOURCES = [
+  "Direct Inquiry",
+  "Walk-in Client",
+  "Consultant / Architect",
+  "Existing Client Reference",
+  "Website / Portal",
+  "Exhibition / Trade Show",
+  "Tender / Bid",
+] as const;
+
+export const CUSTOMER_TYPES = [
+  "Existing Customer",
+  "New Customer",
+  "Potential Customer",
+  "OEM / Panel Builder",
+  "EPC Contractor",
+  "Builder / Developer",
+  "Government / PSU",
+] as const;
+
+export const INDUSTRY_TYPES = [
+  "AGRICULTURE & FOOD",
+  "AUTOMATION",
+  "AUTOMOBILE",
+  "CERAMIC & TILES",
+  "CONSULTANT",
+  "CONTRACTOR",
+  "DAIRY",
+  "DATA CENTER",
+  "ENERGY",
+  "ENGINEERING",
+  "FERTILIZER",
+  "GOVERNMENT",
+  "HOTELS & HOSPITAL",
+  "INFRASTRUCTURE",
+  "INSTITUTES",
+  "IT / COMMERCIAL",
+  "OIL & GAS",
+  "OTHER",
+  "PAINT / CHEMICAL",
+  "PAPER, PRINTING & PACKAGING",
+  "PHARMACEUTICAL & HEALTH CARE",
+  "PORTS / AIR PORTS",
+  "POWER GENERATION",
+  "POWER SECTOR",
+  "RESIDENTIAL",
+  "SIEMENS",
+  "SOLAR",
+  "STEEL / METAL/TUBE/GLASS",
+  "TEXTILE",
+  "WATER SAGMENT",
+] as const;
+
+export const INDIAN_STATES = [
+  "Gujarat",
+  "Maharashtra",
+  "Rajasthan",
+  "Madhya Pradesh",
+  "Delhi NCR",
+  "Karnataka",
+  "Tamil Nadu",
+  "Telangana",
+  "Uttar Pradesh",
+  "Haryana",
+  "Punjab",
+  "West Bengal",
+  "Andhra Pradesh",
+  "Kerala",
+  "Other",
+] as const;
+
+export const CURRENCY_OPTIONS = [
+  "INR",
+  "USD",
+  "EUR",
+  "GBP",
+  "AED",
+] as const;
+
+export const PRODUCT_CATEGORIES = [
+  "33KV Indoor HT Panel",
+  "11KV VCB HT Panel",
+  "PCC & MCC Panels",
+  "Compact Substation (CSS)",
+  "APFC & Harmonic Filter Panel",
+  "PLC / SCADA Automation",
+  "Busduct & Rising Mains",
+] as const;
+
+export const DEAL_TYPES = [
+  "New Project",
+  "Expansion / Retrofit",
+  "Repeat Order",
+  "Annual Maintenance (AMC)",
+  "Spares & Service",
+] as const;
+
+export const QUOTATION_STATUS_OPTIONS = [
+  "Old",
+  "New",
+] as const;
+
+export const ORDER_STATUS_OPTIONS = [
+  "Old",
+  "New",
+] as const;
+
+export const ACCOUNT_STATUS_OPTIONS = [
+  "New",
+  "Priority 1",
+  "Priority 2",
+  "Follow-Up",
+  "Technical Offer",
+  "Commercial Offer",
+  "Quotation Sent",
+  "Quote Revision",
+  "Not Quoted",
+  "Convert To PO",
+  "Rejected",
+] as const;
+
+export const CONTACT_TYPES = [
+  "Decision Maker",
+  "Technical / Engineering",
+  "Procurement / Purchase",
+  "Project Manager",
+  "Accounts / Finance",
+  "Site Engineer",
 ] as const;

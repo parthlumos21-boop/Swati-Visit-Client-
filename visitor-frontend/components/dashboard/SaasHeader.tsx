@@ -36,7 +36,7 @@ export default function SaasHeader({
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="lg:hidden p-1.5 sm:p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors flex-shrink-0"
+            className="lg:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors flex-shrink-0"
             aria-label="Open sidebar"
           >
             <Menu className="w-5 h-5" />
@@ -53,7 +53,7 @@ export default function SaasHeader({
             type="button"
             onClick={onRefresh || (() => window.location.reload())}
             title="Refresh dashboard"
-            className="p-1.5 sm:p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-all shadow-2xs"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-all shadow-2xs"
             aria-label="Refresh"
           >
             <RotateCw className="w-4 h-4 text-slate-500" />

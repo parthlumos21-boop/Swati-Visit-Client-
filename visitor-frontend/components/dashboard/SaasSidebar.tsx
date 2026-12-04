@@ -9,6 +9,13 @@ import {
   UserCheck, 
   FileText, 
   Calendar, 
+  Briefcase,
+  Building2,
+  Search,
+  TrendingUp,
+  FileSpreadsheet,
+  Upload,
+  Eye,
   QrCode, 
   ExternalLink, 
   ChevronRight, 
@@ -52,12 +59,32 @@ export default function SaasSidebar({
 
   const isDashboardActive = currentPath === "/admin/dashboard" && !currentTab;
   const isClientsActive = currentTab === "clients" || currentTab === "client" || currentTab === "guests";
-  const isAppointmentsActive = currentTab === "appointments" && currentView !== "records";
+  const isCrmRoute =
+    currentTab === "crm" ||
+    (currentTab === "appointments" &&
+      (currentView === "add-account" ||
+        currentView === "search-account" ||
+        currentView === "my-account" ||
+        currentView === "my-deals"));
+  const isAppointmentsActive =
+    currentTab === "appointments" && currentView !== "records" && !isCrmRoute;
   const isAppointmentRecordsActive = currentTab === "appointments" && currentView === "records";
+  const isAddAccountActive = isCrmRoute && (currentView === "add-account" || (!currentView && currentTab === "crm"));
+  const isSearchAccountActive = isCrmRoute && currentView === "search-account";
+  const isMyAccountActive = isCrmRoute && currentView === "my-account";
+  const isMyDealsActive = isCrmRoute && currentView === "my-deals";
+  const isCrmActive = isCrmRoute && !isSearchAccountActive && !isMyAccountActive && !isMyDealsActive;
+  const isQuotationsRoute = currentTab === "quotations";
+  const isViewQuotationsActive =
+    isQuotationsRoute &&
+    (currentView === "list" || currentView === "detail" || currentView === "generate" || !currentView);
+  const isUploadQuotationsActive = isQuotationsRoute && currentView === "upload";
+  const isQuotationsActive = isQuotationsRoute && !isUploadQuotationsActive;
   const isEmployeesActive = currentTab === "employees";
   const isQrActive = currentTab === "qr";
 
   const userInitial = currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "U";
+  const isAdminRole = String(currentUser.role || "").toLowerCase() === "admin";
 
   const navItems = [
     {
@@ -87,16 +114,78 @@ export default function SaasSidebar({
       ],
     },
     {
-      name: "Employees",
-      href: "/admin/dashboard?tab=employees",
-      icon: UserCheck,
-      active: isEmployeesActive,
+      name: "Swati CRM",
+      href: "/admin/dashboard?tab=crm&view=add-account",
+      icon: Briefcase,
+      active: isCrmActive,
+      subItems: [
+        {
+          name: "Add Account",
+          href: "/admin/dashboard?tab=crm&view=add-account",
+          icon: Building2,
+          active: isAddAccountActive,
+        },
+        {
+          name: "Search Account",
+          href: "/admin/dashboard?tab=crm&view=search-account",
+          icon: Search,
+          active: isSearchAccountActive,
+        },
+        {
+          name: "My Account",
+          href: "/admin/dashboard?tab=crm&view=my-account",
+          icon: UserCheck,
+          active: isMyAccountActive,
+        },
+        {
+          name: "My Deals",
+          href: "/admin/dashboard?tab=crm&view=my-deals",
+          icon: TrendingUp,
+          active: isMyDealsActive,
+        },
+      ],
     },
+    {
+      name: "Quotations",
+      href: "/admin/dashboard?tab=quotations&view=list",
+      icon: FileSpreadsheet,
+      active: isQuotationsActive,
+      subItems: [
+        {
+          name: "View Quotations",
+          href: "/admin/dashboard?tab=quotations&view=list",
+          icon: Eye,
+          active: isViewQuotationsActive,
+        },
+        {
+          name: "Upload Quotations",
+          href: "/admin/dashboard?tab=quotations&view=upload",
+          icon: Upload,
+          active: isUploadQuotationsActive,
+        },
+      ],
+    },
+    ...(isAdminRole
+      ? [
+          {
+            name: "Employees",
+            href: "/admin/dashboard?tab=employees",
+            icon: UserCheck,
+            active: isEmployeesActive,
+          },
+        ]
+      : []),
     {
       name: "Form QR Code",
       href: "/admin/dashboard?tab=qr",
       icon: QrCode,
       active: isQrActive,
+    },
+    {
+      name: "Visitor Form",
+      href: "/admin/form",
+      icon: FileText,
+      active: currentPath === "/admin/form",
     },
   ];
 
@@ -250,7 +339,7 @@ export default function SaasSidebar({
             className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
             onClick={onMobileClose}
           />
-          <div className="fixed inset-y-0 left-0 max-w-xs w-full shadow-2xl z-50">
+          <div className="fixed inset-y-0 left-0 w-[82vw] max-w-[280px] sm:max-w-xs shadow-2xl z-50">
             {sidebarContent}
           </div>
         </div>

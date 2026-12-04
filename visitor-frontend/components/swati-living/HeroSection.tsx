@@ -31,9 +31,9 @@ export default function HeroSection() {
         {/* ===================================================================== */}
         {/* TOP ROW: 2-COLUMN RESPONSIVE GRID (LEFT HEADLINE + RIGHT PLANT IMAGE) */}
         {/* ===================================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
           {/* Left Column: Heading, Subtitle & Action Buttons */}
-          <div className="lg:col-span-6 flex flex-col items-start justify-center text-left space-y-6 sm:space-y-7 z-20">
+          <div className="lg:col-span-5 flex flex-col items-start justify-center text-left space-y-6 sm:space-y-7 z-20">
             <h1 className="text-left text-3xl sm:text-4xl lg:text-[40px] xl:text-[46px] font-medium text-slate-900 tracking-[-0.005em] leading-[1.28] sm:leading-[1.25] max-w-xl">
               {HERO_CONTENT.headingLine1} {HERO_CONTENT.headingLine2}
             </h1>
@@ -63,8 +63,8 @@ export default function HeroSection() {
           </div>
 
           {/* Right Column: Swati Plant Facility Image (Clean Borderless Responsive Container) */}
-          <div className="lg:col-span-6 w-full">
-            <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-white select-none">
+          <div className="lg:col-span-7 w-full">
+            <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4] overflow-hidden bg-white select-none">
               <Image
                 src={HERO_CONTENT.plantImage.src}
                 alt={HERO_CONTENT.plantImage.alt}
@@ -72,8 +72,8 @@ export default function HeroSection() {
                 priority
                 unoptimized
                 quality={100}
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                className="object-cover object-center"
+                sizes="(max-width: 1023px) 100vw, 58vw"
+                className="object-cover object-center lg:scale-[1.05] transition-transform"
               />
               {/* Soft edge fade to blend studio backdrop seamlessly into white */}
               <div
@@ -169,11 +169,6 @@ export default function HeroSection() {
                     priority
                     className="object-contain object-center filter contrast-[1.08] brightness-[1.0]"
                   />
-                </div>
-
-                {/* Clean Bottom Label Bar */}
-                <div className="text-center text-[7px] sm:text-[9px] text-slate-500 font-semibold tracking-wide z-10 flex-shrink-0">
-                  <span>{HERO_CONTENT.tabletMockup.panelFooter}</span>
                 </div>
               </div>
 

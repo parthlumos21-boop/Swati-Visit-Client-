@@ -232,8 +232,10 @@ export default function EmployeesCardGrid() {
     }
   };
 
-  // Search & Department filter
+  // Exclude seeded system admin account and apply Search & Department filter
   const filteredEmployees = employees.filter((emp) => {
+    if ((emp.email || "").trim().toLowerCase() === "admin@swatiswitchgears.com") return false;
+
     const matchesDepartment =
       selectedDepartment === "All" ||
       (emp.department || DEFAULT_EMPLOYEE_DEPARTMENT).toLowerCase() === selectedDepartment.toLowerCase();

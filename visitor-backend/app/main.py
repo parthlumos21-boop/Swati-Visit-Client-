@@ -5,9 +5,10 @@ from fastapi.responses import JSONResponse
 from app.core.config import settings
 from app.core.logging import logger
 from app.database.base import Base
-from app.database.session import engine
+from app.database.session import SessionLocal, engine
 from app.api.v1.api import api_router
 import app.models  # Ensure all models are registered with Base metadata
+from seed_lookups import seed_lookups
 
 
 @asynccontextmanager
@@ -15,6 +16,8 @@ async def lifespan(app: FastAPI):
     # Ensure tables exist on startup (guarantees local & dev environments run smoothly)
     logger.info("Initializing database schemas...")
     Base.metadata.create_all(bind=engine)
+    with SessionLocal() as db:
+        seed_lookups(db)
     logger.info("Database initialized successfully.")
     yield
     logger.info("Shutting down Swati CRM Visitor API...")

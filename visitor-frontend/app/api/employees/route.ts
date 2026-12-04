@@ -2,9 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import pool from "@/lib/db";
 import crypto from "crypto";
 
-// GET /api/employees - Retrieve all employees with dynamically computed hosted clients count
+export const dynamic = "force-dynamic";
+
+// GET /api/employees - Retrieve all employees with exact hosted clients count from clients table
 export async function GET() {
   try {
+    await pool.query(
+      `UPDATE employees SET role = 'Admin' WHERE LOWER(TRIM(name)) = 'keval v shah' AND LOWER(TRIM(COALESCE(role, 'User'))) <> 'admin';`
+    );
     const query = `
       SELECT 
         e.id,
@@ -18,10 +23,14 @@ export async function GET() {
         COALESCE(e.password, 'Swati@123') AS password,
         e.created_at,
         e.updated_at,
-        COUNT(c.id)::int AS hosted_clients_count
+        (
+          SELECT COUNT(*)::int
+          FROM clients c
+          WHERE LOWER(TRIM(c.added_by)) = LOWER(TRIM(e.name))
+             OR (NULLIF(LOWER(TRIM(COALESCE(e.email, ''))), '') IS NOT NULL AND LOWER(TRIM(c.added_by)) = LOWER(TRIM(e.email)))
+             OR (LOWER(TRIM(COALESCE(e.role, 'User'))) = 'admin' AND LOWER(TRIM(c.added_by)) IN ('admin', 'admin user'))
+        ) AS hosted_clients_count
       FROM employees e
-      LEFT JOIN clients c ON LOWER(TRIM(c.added_by)) = LOWER(TRIM(e.name))
-      GROUP BY e.id, e.name, e.email, e.phone, e.department, e.designation, e.status, e.role, e.password, e.created_at, e.updated_at
       ORDER BY e.created_at ASC;
     `;
     const result = await pool.query(query);

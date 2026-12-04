@@ -22,10 +22,7 @@ export default function DeviceCarousel() {
         
         {/* Header Row: Heading on Left, Round Arrow Buttons on Right */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-12">
-          <div className="space-y-1">
-            <span className="text-xs sm:text-sm font-bold text-[#EF4444] uppercase tracking-wider block">
-              What We Deliver
-            </span>
+          <div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1B1E27] tracking-tight">
               {devicesSection.heading}
             </h2>

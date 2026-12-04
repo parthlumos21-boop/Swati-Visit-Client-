@@ -15,13 +15,13 @@ export default function AboutSection() {
           <span className="text-xs sm:text-sm font-bold text-[#EF4444] uppercase tracking-wider block">
             {about.badge}
           </span>
-          <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1B1E27] tracking-tight leading-snug">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#1B1E27] tracking-tight leading-snug">
             {about.heading}
           </h2>
         </div>
 
         {/* Normal Body Paragraphs */}
-        <div className="space-y-4 text-sm sm:text-base lg:text-lg text-[#5C6370] leading-relaxed font-normal">
+        <div className="space-y-4 text-sm sm:text-base text-[#5C6370] leading-relaxed font-normal">
           {about.paragraphs.map((para, idx) => (
             <p key={idx}>{para}</p>
           ))}
